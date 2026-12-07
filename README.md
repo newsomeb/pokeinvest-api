@@ -4,13 +4,30 @@ Pokémon card prices from completed sales, PSA populations and price history, as
 
 Every price is the median of real sales at that exact grade, with the number of sales behind it. A grade that has not sold is left out, never estimated.
 
+269,000 graded prices across 41,000 cards, at PSA, CGC, BGS, TAG, ACE and SGC.
+
 - Site: https://www.pokeinvest.io
 - API docs: https://www.pokeinvest.io/data-api
 - OpenAPI spec: https://www.pokeinvest.io/openapi.json
 
 ## Try it in 30 seconds
 
-Search needs no key:
+Ask what a card sells for. No key needed:
+
+```bash
+curl "https://www.pokeinvest.io/api/price?q=umbreon+vmax+215"
+```
+
+You get one sentence to quote, then every grade:
+
+```text
+Umbreon VMAX #215 (Evolving Skies): $1,777.50 ungraded (260 sales), PSA 10 $3,439 (26 sales),
+PSA 9 $1,776 (5 sales), CGC 10 $2,475 (13 sales), ... Prices are from completed sales.
+```
+
+Add `&grade=PSA+9` to ask about one grade. This open address answers 30 times a day per address; for more, use a free key.
+
+Search needs no key either:
 
 ```bash
 curl "https://www.pokeinvest.io/api/search?q=charizard+base+set+4&limit=1"
@@ -50,6 +67,7 @@ curl -H "X-API-Key: $POKEINVEST_API_KEY" https://www.pokeinvest.io/api/prices/pi
 
 | Endpoint | What you get |
 |---|---|
+| `GET /api/price?q=` | What a card sells for at every grade, in one call. No key, 30 a day. |
 | `GET /api/search?q=` | Card IDs by name, set or number. Cards and sealed products. No key. |
 | `GET /api/prices/{card}` | Ungraded price, a price per grade at PSA, CGC, BGS, TAG, ACE and SGC, and ungraded prices by condition. |
 | `GET /api/population/{card}` | PSA population at every grade, and the gem rate. |
