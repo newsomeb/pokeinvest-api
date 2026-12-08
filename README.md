@@ -124,6 +124,8 @@ https://www.pokeinvest.io/mcp
 
 Tools: `search_cards`, `get_card_prices`, `get_population`, `get_price_history`, `get_population_history`, `get_sales`, `get_deals`, `identify_card_photo`.
 
+300 tool calls a day without a key. Setup for each client and an example answer: https://www.pokeinvest.io/pokemon-card-mcp-server
+
 ## Moving off pokemontcg.io
 
 pokemontcg.io goes offline on March 1, 2027. Its card IDs work here as they are (`/api/prices/base1-4`), so price lookups need no ID mapping. Card images are not part of this API. Details: https://www.pokeinvest.io/pokemontcg-io-alternative
@@ -137,7 +139,7 @@ pokemontcg.io goes offline on March 1, 2027. Its card IDs work here as they are 
 | Files | $79 a month | The whole market as CSV, refreshed daily. |
 | Licence | From $500 a month | Every grade for the whole market, the full history, no credit needed. |
 
-On the free plan, the API and the files, show "Prices by PokeInvest" with a link to https://www.pokeinvest.io wherever the data appears. Details: https://www.pokeinvest.io/data
+You may show the prices to your own users on every plan, in a free or a paid product. On the free plan, the API and the files, show "Prices by PokeInvest" with a link to https://www.pokeinvest.io wherever the data appears. What each plan lets you show and store: https://www.pokeinvest.io/data/commercial-use
 
 ## Licence
 
