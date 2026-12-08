@@ -51,17 +51,25 @@ curl "https://www.pokeinvest.io/api/search?q=charizard+base+set+4&limit=1"
 }
 ```
 
-Get a free key (1,000 calls a month, no card needed):
+The full endpoints work without a key too, 50 calls a day per address (prices, population, both histories and sales):
+
+```bash
+curl https://www.pokeinvest.io/api/prices/pi_4561
+```
+
+For more, get a free key (1,000 calls a month, no card needed):
 
 ```bash
 curl -X POST https://www.pokeinvest.io/data-api/free -d email=you@example.com
 ```
 
-Then ask for prices:
+Then send it with each call:
 
 ```bash
 curl -H "X-API-Key: $POKEINVEST_API_KEY" https://www.pokeinvest.io/api/prices/pi_4561
 ```
+
+A call made from a web page on another site (a browser fetch) always needs a key.
 
 ## Endpoints
 
